@@ -1,11 +1,16 @@
 from turtle import Turtle
 STARTING_POSITIONS = [(0,0), (-20,0), (-40,0)]
 MOVEMENT_SPEED = 20
+UP = 90
+DOWN = 270
+LEFT = 180
+RIGHT = 0
 
 class Snake:
     def __init__(self):
         self.turtle_list = []
         self.create_snake()
+        self.head = self.turtle_list[0]
 
     def create_snake(self):
         for position in STARTING_POSITIONS:
@@ -22,3 +27,16 @@ class Snake:
             new_y = self.turtle_list[segment_num - 1].ycor()
             self.turtle_list[segment_num].goto(new_x, new_y)
         self.turtle_list[0].forward(MOVEMENT_SPEED)
+
+    def up(self):
+        if self.turtle_list[0].heading() != DOWN:
+            self.turtle_list[0].setheading(UP)
+    def down(self):
+        if self.turtle_list[0].heading() != UP:
+            self.turtle_list[0].setheading(DOWN)
+    def left(self):
+        if self.turtle_list[0].heading() != RIGHT:
+            self.turtle_list[0].setheading(LEFT)
+    def right(self):
+        if self.turtle_list[0].heading() != LEFT:
+            self.turtle_list[0].setheading(RIGHT)
