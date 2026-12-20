@@ -14,12 +14,20 @@ class Snake:
 
     def create_snake(self):
         for position in STARTING_POSITIONS:
-            block = Turtle()
-            block.shape('square')
-            block.color("white")
-            block.penup()
-            block.goto(position)
-            self.turtle_list.append(block)
+            self.add_block(position)
+
+    #This code will now be usable again.
+    def add_block(self, position):
+        block = Turtle()
+        block.shape('square')
+        block.color("white")
+        block.penup()
+        block.goto(position)
+        self.turtle_list.append(block)
+
+    # Allows us to extend our snake in Python
+    def extend_block(self):
+        self.add_block(self.turtle_list[-1].position())
 
     def move(self):
         for segment_num in range(len(self.turtle_list) - 1, 0, -1):

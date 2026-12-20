@@ -33,5 +33,18 @@ while game_on:
         food.new_food()
         # Will look into the tail increasing later
         scoreboard.score_update()
+        #Increases snake length
+        snake.extend_block()
+
+    # Condition will detect collision with the wall.
+    if snake.head.xcor() > 290 or snake.head.xcor() < -290 or snake.head.ycor() > 290 or snake.head.ycor() < -290:
+        game_on = False
+        scoreboard.you_lose()
+
+    #Condition will detect collision with the tail.
+    for block in snake.turtle_list[1:]:
+        if snake.head.distance(block) < 10:
+            game_on = False
+            scoreboard.you_lose()
 
 screen.exitonclick()

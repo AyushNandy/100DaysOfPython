@@ -14,6 +14,10 @@ class Scoreboard(Turtle):
         self.goto(0,250)
         self.write(f"Score = {self.score}", False, 'center',('Arial', 20, 'normal'))
 
+    def you_lose(self):
+        self.goto(0,0)
+        self.write("You Lose", False, 'center',('Arial', 20, 'normal'))
+
     def score_update(self):
         self.clear()
         self.score += 1
