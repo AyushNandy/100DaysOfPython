@@ -1,5 +1,7 @@
-from turtle import Screen, Turtle
+from turtle import Screen
 from snake import Snake
+from scoreboard import Scoreboard
+from food import Food
 import time
 
 screen = Screen()
@@ -9,6 +11,8 @@ screen.title("Snake Game")
 screen.tracer(0)
 
 snake = Snake()
+food = Food()
+scoreboard = Scoreboard()
 
 screen.listen()
 screen.onkey(snake.up, "Up")
@@ -22,5 +26,12 @@ while game_on:
     screen.update()
     time.sleep(0.1)
     snake.move()
+    # The next thing we need to do is detect collision with food.
+    # We can do this by detecting the distance which should be about 15 pixels
+    if snake.head.distance(food) < 15:
+        # So the next thing needed is to make the food go to a random location
+        food.new_food()
+        # Will look into the tail increasing later
+        scoreboard.score_update()
 
 screen.exitonclick()
