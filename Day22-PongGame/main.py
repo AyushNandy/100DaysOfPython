@@ -30,7 +30,7 @@ paddle_ball = Ball()
 
 while game_on:
     screen.update()
-    time.sleep(0.1)
+    time.sleep(paddle_ball.ball_speed)
     paddle_ball.move()
     # Ball bounces if it touches the ceiling or floor
     if paddle_ball.ycor() > 280 or paddle_ball.ycor() < -280:

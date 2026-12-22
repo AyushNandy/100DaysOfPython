@@ -13,6 +13,7 @@ class Ball(Turtle):
         self.shape("circle")
         self.x_increment = 10
         self.y_increment = -10
+        self.ball_speed = 0.1
 
     def move(self):
         new_x = self.xcor() + self.x_increment
@@ -26,10 +27,12 @@ class Ball(Turtle):
 
     def x_bounce(self):
         self.x_increment *= -1
+        self.ball_speed *= 0.9
 
     def reset(self):
         self.goto(0, 0)
         self.x_bounce()
+        self.ball_speed = 0.1
 
 
 
