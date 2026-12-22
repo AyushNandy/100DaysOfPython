@@ -1,6 +1,6 @@
 import time
 from idlelib.editor import keynames
-from turtle import Screen
+from turtle import Screen, Turtle
 from zipapp import create_archive
 
 from player import Player
@@ -12,6 +12,12 @@ screen.setup(width=600, height=600)
 screen.tracer(0)
 
 game_is_on = True
+tim = Player()
+tim.reset_position()
+
+screen.listen()
+screen.onkey(tim.move_up, "Up")
+
 while game_is_on:
     time.sleep(0.1)
     screen.update()
@@ -23,16 +29,16 @@ while game_is_on:
 #           speed is the time which will be held by constant
 #           the class will be a random color
 # Create the Player Turtle
-# Make it in theshape of a turtle
+# Make it in the shape of a turtle
 # Generate the background screen which is white
-# The gamescore will be on the top left and will be a seperate class
+# The gamescore will be on the top left and will be a separate class
 
 # Player controls
 # Make the turtle move forward by listening to forward key
 
 # Game Loop Conditions
 # Check if turtle hit a car
-#     Display a you lose screen by calling the scoreboard class method.
+#     Display you lose screen by calling the scoreboard class method.
 # Check if the turtle crossed the finish line
 #     Have a method called reset to finish line
 #     Then make the level go up 1 by with the code
