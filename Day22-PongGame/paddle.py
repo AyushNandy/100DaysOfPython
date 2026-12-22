@@ -15,8 +15,8 @@ class Paddle:
         self.paddle.goto(self.x_coor,self.y_coor)
 
     def up(self):
-        self.paddle.sety(self.paddle.ycor()+10)
+        self.paddle.sety(self.paddle.ycor()+30)
 
     def down(self):
-        self.paddle.sety(self.paddle.ycor()-10)
+        self.paddle.sety(self.paddle.ycor()-30)
 
