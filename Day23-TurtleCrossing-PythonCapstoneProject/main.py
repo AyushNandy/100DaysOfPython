@@ -38,12 +38,3 @@ while game_is_on:
         scoreboard.level_up()
 
 screen.exitonclick()
-
-# Pseudocode to Complete
-# The gamescore will be on the top left and will be a separate class
-
-#     Display you lose screen by calling the scoreboard class method.
-# Check if the turtle crossed the finish line
-#     Have a method called reset to finish line
-#     Then make the level go up 1 by with the code
-#     Then modify the constant time my 0.9 to make the cars slightly faster.

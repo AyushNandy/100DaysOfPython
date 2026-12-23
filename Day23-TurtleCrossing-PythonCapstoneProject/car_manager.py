@@ -23,7 +23,7 @@ class CarManager:
             self.turtle.setheading(180)
             self.turtle.speed(1)
             self.turtle.shape("square")
-            self.turtle.shapesize(2, 1)
+            self.turtle.shapesize(1, 2)
             self.turtle.goto(270, random.randint(-200, 230))
             self.car_list.append(self.turtle)
             self.move()
