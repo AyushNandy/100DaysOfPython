@@ -13,7 +13,7 @@ class Scoreboard(Turtle):
     def update(self):
         self.clear()
         self.goto(-150,250)
-        self.write(f"Score:{self.level}",False,'center',FONT)
+        self.write(f"Level:{self.level}",False,'center',FONT)
 
     def level_up(self):
         self.level += 1

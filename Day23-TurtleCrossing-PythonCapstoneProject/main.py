@@ -30,11 +30,14 @@ while game_is_on:
         if car.xcor() < -320:
             traffic.car_list.remove(car)
         if tim.distance(car) < 25:
-            scoreboard.player_lose
+            scoreboard.player_lose()
             game_is_on = False
     if tim.ycor() > 280:
         tim.reset_position()
+        traffic.speed_up()
         scoreboard.level_up()
+
+screen.exitonclick()
 
 # Pseudocode to Complete
 # The gamescore will be on the top left and will be a separate class
